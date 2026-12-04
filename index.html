@@ -11,9 +11,9 @@
       --bg: #FFFFFF;
       --fg: #292929;
       --muted: #6f6254;
-      --card: #f0e8da;
-      --accent: #b4531f;
-      --line: #dccfba;
+      --card: #C4CBFF;
+      --accent: #0033ff;
+      --line: #808080;
       --warn: #fde7d6;
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
@@ -36,7 +36,7 @@
     }
 
     header {
-      padding: 72px 24px 48px;
+      padding: 24px 24px 48px;
       text-align: center;
       border-bottom: 1px solid var(--line)
     }
@@ -121,6 +121,7 @@
 
     .card {
       background: var(--card);
+      border: 2px dotted var(--title);
       border-radius: 12px;
       padding: 20px 24px;
       margin: 20px 0
@@ -224,7 +225,7 @@
 <body>
   <header>
     <h1>Keep Rocking</h1>
-    <img class="hero" src="illustration hero.png">
+    <img class="hero" src="illustration hero.png" style="width:40%>
     <p>A chair that tells you a story, as long as you keep rocking.</p>
   </header>
   <nav>
