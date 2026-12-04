@@ -20,30 +20,6 @@
       padding-bottom: env(safe-area-inset-bottom, 0px)
     }
 
-    @media (prefers-color-scheme:dark) {
-      :root:not([data-theme="light"]) {
-        --title: #9D95F2;
-        --bg: #1c1712;
-        --fg: #f1e8da;
-        --muted: #b3a490;
-        --card: #2a231b;
-        --accent: #f0935a;
-        --line: #3d3328;
-        --warn: #3a2517
-      }
-    }
-
-    :root[data-theme="dark"] {
-      --title: #9D95F2;
-      --bg: #1c1712;
-      --fg: #f1e8da;
-      --muted: #b3a490;
-      --card: #2a231b;
-      --accent: #f0935a;
-      --line: #3d3328;
-      --warn: #3a2517
-    }
-
     html {
       scroll-padding-top: env(safe-area-inset-top, 0px);
       scroll-behavior: smooth
