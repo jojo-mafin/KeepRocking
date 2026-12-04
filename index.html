@@ -1,86 +1,729 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KeepRocking</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Keep Rocking</title>
   <style>
-    body { font-family: monospace; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-    img { max-width: 100%; }
-    video {
-  display: block;
-  margin: 0 auto;
-  width: 50%;
-  height: auto;
-  }
+    :root {
+      --title: #5549D6;
+      --bg: #F5E2C8;
+      --fg: #292929;
+      --muted: #6f6254;
+      --card: #f0e8da;
+      --accent: #b4531f;
+      --line: #dccfba;
+      --warn: #fde7d6;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --title: #9D95F2;
+        --bg: #1c1712;
+        --fg: #f1e8da;
+        --muted: #b3a490;
+        --card: #2a231b;
+        --accent: #f0935a;
+        --line: #3d3328;
+        --warn: #3a2517
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --title: #9D95F2;
+      --bg: #1c1712;
+      --fg: #f1e8da;
+      --muted: #b3a490;
+      --card: #2a231b;
+      --accent: #f0935a;
+      --line: #3d3328;
+      --warn: #3a2517
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+      scroll-behavior: smooth
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 18px/1.65 Georgia, "Times New Roman", serif
+    }
+
+    header {
+      padding: 72px 24px 48px;
+      text-align: center;
+      border-bottom: 1px solid var(--line)
+    }
+
+    header h1 {
+      font-size: clamp(44px, 9vw, 84px);
+      color: var(--title);
+      margin: 0;
+      letter-spacing: -.02em;
+      line-height: 1
+    }
+
+    header .hero {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      margin: 32px auto 0
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 20px auto 0;
+      color: var(--muted);
+      font-size: 20px
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      justify-content: center;
+      padding: 16px 24px;
+      font: 14px system-ui, sans-serif;
+      border-bottom: 1px solid var(--line)
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none
+    }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 16px 24px 80px
+    }
+
+    section {
+      padding-top: 48px
+    }
+
+    h2 {
+      font-size: 30px;
+      color: var(--title);
+      margin: 0 0 16px;
+      line-height: 1.2
+    }
+
+    h3,
+    h4 {
+      font: 600 13px system-ui, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--title);
+      margin: 32px 0 8px
+    }
+
+    p {
+      margin: 0 0 16px
+    }
+
+    ul,
+    ol {
+      padding-left: 22px;
+      margin: 0 0 16px
+    }
+
+    li {
+      margin-bottom: 6px
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 20px 0
+    }
+
+    .card h3,
+    .card h4 {
+      margin-top: 0
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px
+    }
+
+    .warn {
+      background: var(--warn);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 20px 0;
+      font-family: system-ui, sans-serif;
+      font-size: 16px
+    }
+
+    .ph {
+      border: 2px dashed var(--line);
+      border-radius: 12px;
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--muted);
+      font: italic 15px system-ui, sans-serif;
+      margin: 16px 0
+    }
+
+    code {
+      font: 15px ui-monospace, Menlo, monospace;
+      background: var(--card);
+      padding: 2px 6px;
+      border-radius: 5px
+    }
+
+    pre {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font: 14px/1.6 ui-monospace, Menlo, monospace;
+      margin: 0 0 16px
+    }
+
+    table {
+      border-collapse: collapse;
+      font: 16px system-ui, sans-serif
+    }
+
+    td {
+      padding: 6px 18px 6px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .soon {
+      color: var(--muted);
+      font-style: italic
+    }
+
+    .pic {
+      margin: 16px 0
+    }
+
+    .pic img,
+    .pic video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px
+    }
+
+    .pic figcaption {
+      margin-top: 6px;
+      color: var(--muted);
+      font: italic 15px system-ui, sans-serif
+    }
+
+    .pics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px
+    }
+
+    .pics .pic {
+      margin: 0
+    }
   </style>
 </head>
+
 <body>
-  <h1>KeepRocking</h1> 
-  <h2><em>A chair that tells you a story, as long as you keep rocking.</em></h2>
-  <p>Keep Rocking is a rocking chair that tells you a story. An AI writes it while you listen, and it only keeps going as long as you rock. Stop, and the voice cuts off mid-sentence. Start again and you get a new story. The old one is gone, ending and all. 
-    Rocking chairs are for resting. This one makes you work. Your rocking is what keeps the story going, and it's also how you pay for it.</p>
-  <video src="chairvideo.mp4" controls muted loop autoplay></video>
-  
-  <h2>Why? </h2>
-  <p>AI feels effortless. You type something and an answer appears. But every answer runs on electricity, servers, cooling and someone's attention. We want people to feel that cost in their own body. 
-  The chair also plays with what we've been calling parasite AI. It looks like a cozy, give-and-take relationship, but it isn't. The chair only comforts you as long as you keep paying. 
-  It's also an engagement loop, the same trick as infinite scroll or autoplay. The story keeps getting better, so there's never a good moment to stop. Stopping always costs you something. 
-  Partly it is also about time. A search result shows in a fraction of a second, so its cost disappears. A story unfolds over minutes, so you pay for it as it goes, word by word. Every sentence you hear has a price in movement through the rocking chair. It's also about comfort. A story is about the most comforting thing an AI could make for you. If even that has a material cost, everything does. (An idea is calling this the labor of comfort) 
-  And a story needs to keep going. If music stops you barely notice, but a story cut off mid-sentence bugs you. That's the hook. Unlike the stories a grandparent tells, these can't be retold either. Nobody wrote them and nobody will hear them again. </p>
+  <header>
+    <h1>Keep Rocking</h1>
+    <p>A chair that tells you a story, as long as you keep rocking.</p>
+    <img class="hero" src="images/illustration%20hero.png" alt="Blue line illustration of the school chair on wooden rocking arches, surrounded by its parts: the metal rod, a wooden plank, the arch, a speaker and cables">
+  </header>
+  <nav>
+    <a href="#concept">Concept</a><a href="#development">Development</a><a href="#tldr">TL:DR</a><a href="#need">What
+      you need</a><a href="#chair">The chair</a><a href="#brain">The brain</a><a href="#storyteller">Storytelling
+      AI</a><a href="#connect">How it all connects</a><a href="#credits">Credits</a>
+  </nav>
+  <main>
 
-   <h2>How it works: </h2>
-  <p> When the chair starts moving, the AI starts writing and a voice reads the story aloud. Calm rocking gets you a calm story. Rock faster and the plot gets frantic. 
-   The longer you keep going, the better the story gets. Characters get names and secrets, the stakes go up, and it always feels like the good part is about to happen. 
-   When you stop, the voice stops too, often mid-word. Nothing is saved. There's no "continue where you left off." </p>
-  
-  <h1> Documentation</h1>
-  <hr>
-  <h2>/ chapter 0 / What we used </h2>
-  <hr>
-  <p>/ Material </p>
-  <ul>
-  <li>Standard school chair</li>
-  <li>Wood panel (200x25x4 cm)</li>
-  <li>Wooden plank (100x5.5x1.5 cm)</li>
-  <li>Round wooden stick (L - 20 cm, R - 4 cm)</li>
-  <li>Metal rod (L - 150 cm, R - 1.2 cm)</li>
-  <li>10 x metal screws (L - 6 cm)</li>
-  <li>2 x Worm-threaded hose clamps</li>
-  <li>Zipties</li>
-  <li>Wood glue</li>
-  <li>Insulating tape</li>
-  </ul>
-  <p>/ Technology</p>
-  <ul>
-  <li>1 x Arduino Uno - ESP32 ADC</li>
-  <li>1 x ADXL335 accelerometer (7Semi module)</li>
-  <li>7 x Jumper wires</li>
-  <li>1 x Breadboard</li>
-  <li>1 x USB A to USB B cable (for powering the Arduino, preferably 3m long)</li>
-  <li>1 x Small bluetooth speaker</li>
-  <li>1 x Aux cable (preferably 3m long)</li>
-  <li>A laptop with uv installed - runs keep_rocking.py
-   A. Arduino IDE
-   B. the 7semi_ADXL335 library
-</li>
-  </ul>
-  <p>/ Tools </p>
-  <ul>
-  <li>Vertical Woodworking bandsaw</li>
-  <li>Disk sander</li>
-  <li>Oscilating Spindle Sander</li>
-  <li>Floor-standing drilling machine</li>
-  <li>Hand drill</li>
-  <li>Rulers</li>
-  <li>Pencil</li>
-  </ul>
-  
-  <hr>
-  <h2>/ chapter 1 / Transform a regular chair into the rocking chair </h2>
-  <hr>
-  <p>/In a very DIY non-precise trial and error way/</p>
+    <section id="concept">
+      <h2>Concept</h2>
+      <p>Keep Rocking is a rocking chair that tells you a story, more specifically a fairytale. An AI writes it while
+        you listen, yet it will only do so for as long as you rock. Stop, and the voice cuts off mid-sentence. Start
+        again and you get a new story. The old one is gone, yet the new one will also never be finished. Rocking chairs
+        are made for resting, but this one requires you to work. Keep Rocking breaks the illusion of the infinite
+        scroll, infinite data and infinite creation of the digital world. It reminds you, in a very physical and real
+        way, that maintaining the virtual world requires resources and energy. You conceptually could keep the story
+        going forever, but in reality your legs will grow tired. Likewise the virtual reality may seem infinite and
+        effortless, yet the resources and human labour working to maintain it are not.</p>
+      <figure class="pic">
+        <video src="videos/jojo%20rocking.mp4" controls muted playsinline></video>
+        <figcaption>Keep Rocking in use.</figcaption>
+      </figure>
 
-  
+      <h3>How to use Keep Rocking</h3>
+      <p>Sit down and start rocking, and the chair starts telling you a story. The AI writes it as you go, and a voice
+        reads it out loud. How you rock shapes the story. Rock calmly and it stays calm. Rock faster and the plot starts
+        to panic. The longer you keep going, the better it gets: characters get names, then secrets, and the good part
+        always feels like it's just about to happen. But the moment you stop, the voice stops too, often in the middle
+        of a word. The story is gone. Nothing is saved, and there's no "continue where you left off."</p>
+
+      <h3>Why?</h3>
+      <p>Using AI agents feels effortless. You type something and an answer appears almost instantly. This creates the
+        feeling of ease and disconnects the user from the resource and labour intensive reality of the technology they
+        are using. Every answer an AI gives you depends on electricity, it requires servers, cooling, processing… but
+        beyond all of that it requires extracting resources we are running out of and labour of a lot of people, most of
+        which are underpaid and overworked. Every "easy" answer we get from an AI and every comfort these technologies
+        give us, all have a cost. The user is just usually not the one paying for it. We wanted the user of our chair to
+        feel that cost in their own body.</p>
+      <p>It also plays with what we've been calling parasite AI. It looks like a cozy, give-and-take relationship, but
+        it isn't. The chair only comforts you as long as you keep paying. It's also an engagement loop, the same trick
+        as infinite scroll or autoplay. The story keeps getting better, so there's never a good moment to stop, and a
+        logical ending to the hero's journey never comes. The only way it ends is if the user loses interest in the
+        story, or the energy to keep the AI running.</p>
+
+      <h3>Once upon a time…</h3>
+      <p>There was a story that mirrors the rocker. If the story were random, the whole concept would rest on the
+        mechanics. So we wanted the story to reflect what's happening in the chair, without saying it outright. Our main
+        idea is a character who can only survive as long as they keep moving. You rock to keep the story alive, and they
+        run/move to stay alive. Rock faster and they move faster, which is why the plot speeds up. Stop, and they die
+        mid-sentence, so your break costs them their life. People should figure this out slowly, on their own.</p>
+
+      <h3>The cost and labour</h3>
+      <p>A real rocking chair barely generates any power, so we're faking the energy part. The motion sensor is real: it
+        knows whether you're rocking and how fast. The conversion from rocking to watt-hours and words is simulated,
+        scaled down to be understandable and the cost really felt by the user.</p>
+    </section>
+
+    <section id="development">
+      <h2>The development of the idea</h2>
+      <p>The brief for our project centered around the concept of "AI powered", "optimized" and "smart" objects. The
+        question of: "What emerges when we strip away optimization to expose networks, environments, usage, and
+        change?", followed us throughout the whole project. The goal was to create deliberately inconvenient objects
+        that challenge assumptions about comfort, automation, optimization and the relationship between interaction and
+        the spatial environments that allow them.</p>
+      <p>We focused on exploring the physicality of data as our main starting point, after a series of ideas that went
+        into territories that were too serious and broad. The research we did in that area guided us in the
+        brainstorming sessions. We realized that the real issue we wanted to talk about was something we called parasite
+        AI, the fact that AI and smart objects are created to make our lives comfortable, yet in the long run, with the
+        unsustainable and extractionist industry behaviour, will undeniably make our lives harder.</p>
+      <figure class="pic">
+        <img src="images/pillow.JPG" alt="Sketch of the comfort pillow: a full pillow sends a prompt and ends up deflated">
+        <figcaption>The first sketch of the comfort pillow.</figcaption>
+      </figure>
+      <p>Our first idea was the cloud pillow. It came from the need to make the cost of using AI real for the user, by
+        taking away their physical comfort. The example being the pillow; you prompt the AI and your pillow deflates. A
+        physical trade for everyday comfort. We liked the idea, but you just lie there and nothing is asked of you.</p>
+      <p>A new idea blossomed from this: to make it a chair that deflates the same way as the pillow. An all knowing
+        chair, one that you can ask anything and get an answer. Yet each answer would use up some of the air out from
+        the sofa, take the energy from this air "battery". The more you ask, the less air would be in the sofa, and the
+        more uncomfortable you would get. What you could do, was pump in more air into the sofa with a leg pump. This
+        would mean giving your time, effort and energy to be able to use the sofa, and be comfortable in it.</p>
+      <figure class="pic">
+        <img src="images/sofa%20sketch.jpg" alt="Sketch of the inflatable sofa with a screen on the armrest and a foot pump on the floor, next to a red and gold throne and a blue foot pump">
+        <figcaption>The inflatable throne: a sofa you keep comfortable by pumping it full of air.</figcaption>
+      </figure>
+      <p>Based on the time and material constraints, our mentor suggested we switch the "energy attaining" mechanism
+        from an inflatable sofa to a rocking chair. This switch not only forced us to reconsider the interaction with
+        the AI, but the purpose of it. What was smart about this rocking chair? What could it do?</p>
+      <p>We immediately had a strong association with this mechanism of a grandparent sitting in a rocking chair telling
+        you a story. And this is how our storytelling rocking chair idea was born. But before we could make it, we had
+        to better develop and define it.</p>
+      <p>Our tutor also asked the obvious question: why is it a story, and not a search result or a LinkedIn post?</p>
+      <p>Partly it is also about time. A search result shows in a fraction of a second, so its cost disappears. A story
+        unfolds over minutes, so you pay for it as it goes, word by word. Every sentence you hear has a price in
+        movement through the rocking chair.</p>
+      <p>It's also about comfort. A fairytale is about the most comforting thing an AI could make for you, especially
+        while rocking yourself like a baby in a rocking chair. We wanted to represent that comfortable bubble we have
+        all been put in by modern technology and AI and confront it with the very real and uncomfortable material cost
+        of it in what we call the labor of comfort.</p>
+      <p>And a story needs a continuation. You want the story to continue, you want to hear how it ends. You want to
+        hear how our hero overcame their struggles and reached the happily ever after. If music stops you barely notice,
+        but a story cut off mid-sentence and mid plot bugs you. That's the hook. Unlike the stories a grandparent tells,
+        these can't be retold either. Nobody wrote them and nobody will hear them again.</p>
+    </section>
+
+    <section id="tldr">
+      <h2>TL:DR</h2>
+      <h3>The chair</h3>
+      <p>We transformed a standard school chair into a rocking chair, by attaching a wooden arch structure to the
+        chair's legs. We wanted to make it in a way that does no damage to the original chair, so we can return it after
+        the project (if needed). Then we stuck a small accelerometer and Arduino to get the information about the
+        chair's movement at the back of it.</p>
+      <h3>The brain</h3>
+      <p>An Arduino Uno reads the accelerometer and sends the numbers to a laptop over USB. A Python script on the
+        laptop (<code>keep_rocking.py</code>) figures out if you're rocking and how fast, and sends the data through an
+        AUX to the mini speaker on the chair.</p>
+      <h3>The storyteller</h3>
+      <p>First we tried the Hermes Agent in the terminal. It ran out of credits pretty fast. We found out that we had to
+        use the Hermes model directly instead, so now Hermes 3 runs locally on the laptop through Ollama. No internet,
+        no credits, and Piper does the voice.</p>
+      <h3>When it breaks</h3>
+      <p>It's almost always a loose cable or the Serial Monitor still open in the Arduino IDE.</p>
+      <h3>How it all connects</h3>
+      <p>Rocking chair → ADXL335 (accelerometer) → Arduino Uno → USB → Laptop → <code>uv run keep_rocking.py</code> →
+        Hermes 3 → Piper voice → AUX → Speaker</p>
+    </section>
+
+    <section id="need">
+      <h2>What you need</h2>
+      <div class="cols">
+        <div class="card">
+          <h3>Material</h3>
+          <ul>
+            <li>Standard school chair</li>
+            <li>Wood panel (200x25x4 cm)</li>
+            <li>Wooden plank (100x5.5x1.5 cm)</li>
+            <li>Round wooden stick (L 20 cm, R 4 cm)</li>
+            <li>Metal rod (L 150 cm, R 1.2 cm)</li>
+            <li>10 x metal screws (L 6 cm)</li>
+            <li>2 x worm-threaded hose clamps</li>
+            <li>Wood glue</li>
+            <li>Insulating tape</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Technology</h3>(to be added)</p>
+          <ul>
+            <li>1 x Arduino Uno / ESP32 ADC</li>
+            <li>1 x ADXL335 accelerometer (7Semi module)</li>
+            <li>7 x jumper wires</li>
+            <li>1 x breadboard</li>
+            <li>1 x USB A to USB B cable (for powering the Arduino, preferably 3 m long)</li>
+            <li>1 x small bluetooth speaker</li>
+            <li>1 x AUX cable (preferably 3 m long)</li>
+            <li>A laptop with uv installed that runs <code>keep_rocking.py</code>, with the Arduino IDE and the
+              7semi_ADXL335 library</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Tools</h3>
+          <ul>
+            <li>Vertical woodworking bandsaw</li>
+            <li>Disk sander</li>
+            <li>Oscillating spindle sander</li>
+            <li>Hand drill</li>
+            <li>Floor-standing drilling machine</li>
+            <li>Pencil</li>
+            <li>Rulers</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="chair">
+      <h2>The chair</h2>
+      <figure class="pic">
+        <video src="videos/rocking%20chair%20process.mp4" controls muted playsinline></video>
+        <figcaption>Building the rocking chair.</figcaption>
+      </figure>
+      <p>How you can also transform a regular chair into a rocking chair in a very DIY, non-precise, trial and error
+        way. Most of the steps included a lot of back and forth labeling, sanding and trying out how it fits, without
+        very precise measurement, and tests with duct tape.</p>
+      <p>At some point during a duct tape test a wooden arch fell and broke and was repaired with two nails and wood
+        glue. The chair was one we took from our classroom, and the materials were scraps we had at the wood and metal
+        workshop.</p>
+
+      <h3>Making the "wooden sockets"</h3>
+      <ol>
+        <li>Cut the wood stick into 4 equal parts.</li>
+        <li>Drill a hole in them (a little wider than the chair legs), leaving a thicker bottom.</li>
+      </ol>
+      <h3>Making the arches</h3>
+      <ol>
+        <li>Cut the big panel into 2 equal parts.</li>
+        <li>On one of them draw 2 elliptical arches and cut the part out on the saw, sand it.</li>
+        <li>Draw and cut out 2 small triangles for the chair legs with their sockets to be able to fit horizontally onto
+          the arch.</li>
+        <li>Refine the cut outs until the legs are horizontal on the arch.</li>
+        <li>Use the first arch as a guide and transfer the shape to the other panel half.</li>
+        <li>Cut out and refine both of them by sanding so they have identical arches on the bottom.</li>
+      </ol>
+      <h3>Connect the sockets with arches</h3>
+      <ol>
+        <li>Put the chair upside down and put the wooden sockets on the legs, then arches on the sockets.</li>
+        <li>Drill a hole in both the arch and the socket together.</li>
+        <li>Put glue in between.</li>
+        <li>Drill in a nail through both.</li>
+        <li>Repeat for the rest of the chair legs.</li>
+      </ol>
+      <h3>Connect the arches with planks</h3>
+      <ol>
+        <li>Measure and label the length you need to cut on the wooden planks for the planks to fit in as support in
+          between the arches.</li>
+        <li>Cut and sand the planks, apply glue and drill them into the arches.</li>
+      </ol>
+      <h3>Create the stopper</h3>
+      <ol>
+        <li>Estimate how much you want the chair to swing back using one of the wood cut outs from making the arches.
+        </li>
+        <li>Label the arch on the cutout, cut it short and sand it down so it is a better fit.</li>
+        <li>Glue it and position it on the arch, then drill it in two places for a safer fit.</li>
+      </ol>
+      <h3>Creating the speaker holder</h3>
+      <ol>
+        <li>Position the metal rod along the back leg of the chair, note the length of it and how much to bend it so
+          that it bends away from the chair.</li>
+        <li>Bend the rod, and note the same way where and how much to bend it so that the wire ends up close to the
+          user's head.</li>
+        <li>Note the length to the user so that it is a comfortable distance and cut it.</li>
+        <li>Connect it to the chair leg with two worm-threaded hose clamps.</li>
+      </ol>
+    </section>
+
+    <section id="brain">
+      <h2>The brain</h2>
+      <h3>How we built the rocking sensor</h3>
+      <ul>
+        <li>A rocking chair (make one or buy one, making one is more fun though!)</li>
+        <li>Arduino Uno: reads the sensor, talks to the laptop</li>
+        <li>ADXL335 accelerometer (ours is from 7semi)</li>
+        <li>Jumper wires and a breadboard</li>
+        <li>USB cable: power + data</li>
+        <li>Tape. A lot of it.</li>
+      </ul>
+      <p class="warn"><strong>Disclaimer:</strong> the copious amount of tape is for keeping the wiring stuck to the
+        breadboard. If you want to solder it to a solderable breadboard you can do that as well.</p>
+
+      <h3>Wiring</h3>
+      <table>
+        <tr>
+          <td>VCC</td>
+          <td>→ 3.3 V</td>
+        </tr>
+        <tr>
+          <td>GND</td>
+          <td>→ GND</td>
+        </tr>
+        <tr>
+          <td>X</td>
+          <td>→ A0</td>
+        </tr>
+        <tr>
+          <td>Y</td>
+          <td>→ A1</td>
+        </tr>
+        <tr>
+          <td>Z</td>
+          <td>→ A2</td>
+        </tr>
+      </table>
+      <p class="warn" style="margin-top:20px"><strong>IMPORTANT:</strong> 3.3 V, NOT 5 V.</p>
+      <figure class="pic">
+        <img src="images/wiring_diagram.png" alt="Wiring diagram: the ADXL335 on a breadboard, with VCC to 3.3V, GND to GND, and X, Y and Z to A0, A1 and A2 on the Arduino">
+        <figcaption>The wiring diagram.</figcaption>
+      </figure>
+      <div class="pics">
+        <figure class="pic">
+          <img src="images/wiring_arduino.jpg" alt="Jumper wires plugged into the 3.3V and A0 to A2 pins of the Arduino Uno">
+          <figcaption>The wires on the Arduino.</figcaption>
+        </figure>
+        <figure class="pic">
+          <img src="images/wiring_breadboard.jpg" alt="The ADXL335 sensor on the breadboard with its jumper wires">
+          <figcaption>The sensor on the breadboard.</figcaption>
+        </figure>
+      </div>
+      <figure class="pic">
+        <img style="aspect-ratio:4/3;object-fit:cover;object-position:50% 25%" src="images/wiring_taped.jpg" alt="The breadboard wrapped in black and red tape, with the ADXL335 sensor and jumper wires taped down and the Arduino behind it">
+        <figcaption>The taped wiring. A lot of tape.</figcaption>
+      </figure>
+
+      <h3>Arduino code</h3>
+      <ol>
+        <li>Open the Arduino IDE.</li>
+        <li>Install the "7semi_ADXL335" library (Tools &gt; Manage Libraries).</li>
+        <li>Open the basic ADXL335 example that comes with it.</li>
+        <li>Tools &gt; Board &gt; Arduino Uno.</li>
+        <li>Tools &gt; Port &gt; select whatever port your Arduino shows up as.</li>
+        <li>Upload.</li>
+      </ol>
+      <p class="warn"><strong>Tip:</strong> You can peek in the Serial Monitor to see the X, Y and Z values from the
+        accelerometer. Then close it, because the script can't talk to the Arduino while the Serial Monitor is open. (We
+        learned this the hard way.)</p>
+
+      <h3>Putting it on the chair</h3>
+      <ol>
+        <li>Put the Arduino with the sensor under the seat or at the lower back of the chair, close to one of the legs.
+          Attach it however you'd like, but we taped it.</li>
+        <li>Tape down every single loose cable: the USB cable for the Arduino, the AUX cable for the speaker. Make sure
+          nothing is tugging on the cables or wiring when the chair rocks, or else the whole setup might not work.</li>
+        <li>Run the USB and AUX cables safely to the laptop. Not a single cable should feel tight.</li>
+      </ol>
+
+      <h3>How we set up the storyteller</h3>
+      <p>We did everything on a Mac and used <code>uv</code> for the Python packages.</p>
+      <p><strong>Set up (only once).</strong> Create a project folder. It is important that you restrict the project to
+        one folder locally on your computer. Then open the terminal (use these commands only once):</p>
+      <p><a href="keep_rocking.py" download style="color:var(--accent)">Download keep_rocking.py</a> and put it in your project folder.</p>
+      <pre>brew install ollama
+ollama pull hermes3
+cd /Users/example/Desktop/projectfolder   # your project folder path
+uv add pysterial piper-tts
+uv run python -m piper.download_voices en_US-lessac-medium</pre>
+      <p>That last one drops the voice file in your project folder. Leave it there, next to
+        <code>keep_rocking.py</code>. (You can also go to the Piper website and choose your own voice model.)</p>
+
+      <h3>How the code works</h3>
+      <p>There is code in two places: a tiny bit in the Arduino, and the actual brain of the concept is the laptop.</p>
+      <p><strong>On the Arduino.</strong> We didn't write this part. It's just the basic example from the 7Semi library,
+        and it does one thing: reads the sensor about 10 times a second and sends the numbers to the laptop over the
+        USB.</p>
+      <pre>ADXL335_7semi accel;   // the sensor, on A0, A1 and A2
+
+void loop() {
+  accel.readG(xG, yG, zG);   // tilt on X, Y and Z, in g
+  // ...prints a line like:  G -> X: -0.34g  Y: -0.28g  Z: 0.77g
+  delay(100);
+}</pre>
+      <p>It also prints raw values and voltages, but the laptop ignores those. It only reads the <code>G -&gt;</code>
+        line.</p>
+      <p>If nobody's in the chair, those three numbers barely move (ours sat around -0.34, -0.28 and 0.77). Once you
+        rock, they swing back and forth.</p>
+
+      <p><strong>On the laptop: <code>keep_rocking.py</code>.</strong> This one runs a few things side by side, so the
+        sensor, the story and the voice don't have to wait for each other.</p>
+      <p><strong>Finding the Arduino.</strong> Every time we replugged the board it got a new port name:
+        <code>usbmodem11401</code> one day, <code>usbmodem1201</code> the next. We got tired of changing it by hand, so
+        the script now just grabs whatever shows up as <code>/dev/cu.usbmodem…</code>.</p>
+      <p><strong>Is anyone rocking?</strong> The script keeps reading the <code>G -&gt;</code> lines and checks how much
+        the numbers jump from one reading to the next. We call that "motion". Enough motion means you're rocking. Too
+        little for a moment and it decides you've stopped.</p>
+      <p>You'll probably have to tune two numbers at the top of the file:</p>
+      <ul>
+        <li><code>NORMAL_MOTION</code>: what calm rocking looks like on your chair</li>
+        <li><code>ROCK_THRESHOLD</code>: how much movement counts as rocking</li>
+      </ul>
+      <p>Our chair isn't your chair, so run <code>--debug</code> first, rock the way you normally would, and look at
+        <code>motion=</code>. That's your <code>NORMAL_MOTION</code>. If it keeps thinking you stopped when you didn't,
+        lower <code>ROCK_THRESHOLD</code>.</p>
+    </section>
+
+    <section id="storyteller">
+      <h2>The storytelling AI</h2>
+      <h3>The story</h3>
+      <p>As soon as you start, the script asks Hermes 3 (running in Ollama on the laptop) for three sentences that start
+        with "Once upon a time…". Then three more. Then three more, for as long as you keep going.</p>
+      <p>It's always a story about someone who can't stop moving or something bad happens. Hermes isn't allowed to
+        explain why, and it's not allowed to say "keep rocking". We wanted you to figure that out yourself.</p>
+      <p>Rock faster and the character starts running and the plot gets kind of panicky. Rock for a long time and people
+        get names and secrets, and it always feels like the good part is right around the corner. (It never really
+        arrives.)</p>
+      <p>If you want to try another model, it's one line: <code>MODEL = "hermes3"</code>.</p>
+
+      <h3>The voice</h3>
+      <p>Piper reads each sentence once it's done. The text on screen waits for the voice, not the other way around. If
+        you rock slowly, Piper slows down too, and it sounds pretty tired.</p>
+      <p>We also gave the chair a fake energy system. One rock "buys" about 3 words (we pretended a rock is 5 W for 2
+        seconds). The chair doesn't power anything. It just counts.</p>
+
+      <h3>When you stop</h3>
+      <p>The voice dies right away, usually in the middle of a word, and the story is gone. So is anything Hermes was
+        halfway through writing. All you get is a receipt:</p>
+      <pre>[silence · 42 words · ~14 rocks · 0.0194 Wh · the story is gone]</pre>
+      <p>Start rocking again and it's a whole new story.</p>
+
+      <h3>When something's wrong</h3>
+      <p>No wall of red text. You get one line starting with <code>[!!</code> that says if it's the sensor, Hermes or
+        Piper.</p>
+
+      <h3>Options</h3>
+      <table>
+        <tr>
+          <td><code>uv run keep_rocking.py</code></td>
+          <td>story + voice</td>
+        </tr>
+        <tr>
+          <td><code>uv run keep_rocking.py --quiet</code></td>
+          <td>just text</td>
+        </tr>
+        <tr>
+          <td><code>uv run keep_rocking.py --debug</code></td>
+          <td>just the sensor numbers</td>
+        </tr>
+      </table>
+
+      <h3>When it breaks</h3>
+      <p>Honestly, it was almost always a loose wire and not the code.</p>
+      <ol>
+        <li>All three numbers are almost the same and sit around -2? The sensor lost power or ground. Push VCC and GND
+          back in.</li>
+        <li>Numbers jumping around while the chair is still? Loose wire again. Wiggle them or swap in new ones.</li>
+        <li>"No Arduino found" → try another USB port or cable.</li>
+        <li>"Can't open the Arduino" → close the Serial Monitor (yes, again).</li>
+        <li>Hermes isn't answering → open the Ollama app, or run <code>ollama serve</code> in another Terminal window.
+        </li>
+        <li>No sound → is the voice file in the project folder? Is the volume up?</li>
+      </ol>
+      <p>When something goes wrong, the script prints a line starting with <code>[!!</code> that says whether it's the
+        sensor, Hermes or Piper.</p>
+      <p class="warn"><strong>!!</strong> If your sensor came with loose pins, solder them or tape them excessively.
+        Just pushing them in won't survive the rocking.</p>
+    </section>
+
+    <section id="connect">
+      <h2>How it all connects</h2>
+      <h3>Tutorial</h3>
+      <p>Now you've got all the parts you need to assemble everything together.</p>
+      <div class="cols">
+        <div class="card">
+          <h4>Turn on</h4>
+          <ul>
+            <li>Plug the Arduino into the laptop</li>
+            <li>Open Ollama</li>
+            <li>Open Terminal and <code>cd</code> into the project folder</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Check</h4>
+          <ul>
+            <li><code>uv run keep_rocking.py --debug</code></li>
+            <li>Keep the chair still. Three different numbers and <code>rocking=False</code> means it's good.</li>
+            <li>Rock a bit and it should flip to <code>rocking=True</code></li>
+            <li>[CTRL] + [C] to quit</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Rock</h4>
+          <ul>
+            <li><code>uv run keep_rocking.py</code></li>
+            <li>Sit down, start rocking</li>
+            <li>Don't stop. (Or stop, and see what you get.)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Shut down</h4>
+          <ul>
+            <li>[CTRL] + [C] in Terminal</li>
+            <li>Quit Ollama</li>
+            <li>Unplug the Arduino</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="credits">
+      <h2>Credits</h2>
+      <p>This project was developed over the course of two weeks as part of studies at Köln International School of
+        Design.</p>
+      <p>Mentored by Ben Drusinsky and Lasse Scherffig.<br>Created by Carine Wille-Johansen, Jovana Mališić, Anton Lovis
+        Wingold and Sofia Viktoria Fellinger.</p>
+      <p>We used AI in this project. Claude Code (Anthropic) helped us write and debug the Python code
+        (<code>keep_rocking.py</code>) and draft our concept brief. The stories the chair tells are generated live by
+        Hermes 3, running locally through Ollama, and read aloud by the Piper text-to-speech voice. The concept, prompts
+        for the stories, design, physical build and all final decisions are our own.</p>
+    </section>
+
+  </main>
 </body>
+
 </html>
